@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Sensibilidade Pro 200</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0d0f;
+            --panel-bg: #13131a;
+            --border-neon: #ff3333;
+            --text-neon: #ff3333;
+            --shadow-neon: rgba(255, 51, 51, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%;
+            font-family: 'Share Tech Mono', monospace;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .retro-panel {
+            width: 100%;
+            max-width: 380px;
+            height: 100%;
+            max-height: 720px;
+            background: var(--panel-bg);
+            border: 2px solid var(--border-neon);
+            box-shadow: 0 0 15px var(--shadow-neon), inset 0 0 15px rgba(255, 51, 51, 0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 480px) {
+            .retro-panel {
+                border-radius: 8px;
+                height: 85vh;
+            }
+        }
+
+        .panel-header {
+            background: rgba(255, 51, 51, 0.1);
+            border-bottom: 2px solid var(--border-neon);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .panel-header h1 {
+            font-family: 'VT323', monospace;
+            font-size: 30px;
+            color: var(--text-neon);
+            text-shadow: 0 0 8px var(--border-neon);
+            letter-spacing: 2px;
+        }
+
+        .panel-header p {
+            font-size: 11px;
+            color: #ff9999;
+            letter-spacing: 1px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 15px;
+            background: #09090c;
+            border-bottom: 1px dashed var(--border-neon);
+            font-size: 12px;
+        }
+
+        .status-online {
+            color: var(--border-neon);
+        }
+
+        .panel-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .panel-body::-webkit-scrollbar {
+            width: 4px;
+        }
+        .panel-body::-webkit-scrollbar-thumb {
+            background: var(--border-neon);
+        }
+
+        .section-title {
+            font-size: 13px;
+            color: #ff6666;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--border-neon);
+            padding-left: 6px;
+            text-transform: uppercase;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .result-card {
+            background: rgba(255, 51, 51, 0.03);
+            border: 1px solid #332222;
+            padding: 10px;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .result-card span {
+            display: block;
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+
+        .result-card strong {
+            font-family: 'VT323', monospace;
+            font-size: 24px;
+            color: var(--text-neon);
+            text-shadow: 0 0 5px var(--shadow-neon);
+        }
+
+        .btn-action {
+            width: 100%;
+            background: rgba(255, 51, 51, 0.15);
+            border: 1px solid var(--border-neon);
+            color: var(--text-neon);
+            padding: 12px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: 0.2s;
+            box-shadow: 0 0 8px rgba(255, 51, 51, 0.1);
+        }
+
+        .btn-action:hover {
+            background: var(--border-neon);
+            color: #0d0d0f;
+            box-shadow: 0 0 12px var(--shadow-neon);
+        }
+
+        .tip-box {
+            font-size: 11px;
+            color: #999;
+            background: #09090c;
+            padding: 10px;
+            border-left: 2px solid var(--border-neon);
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+
+        .panel-footer {
+            padding: 10px;
+            text-align: center;
+            background: #09090c;
+            border-top: 1px solid #222;
+            font-size: 10px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="retro-panel">
+        <div class="panel-header">
+            <h1>SENS-200 EXCLUSIVA</h1>
+            <p>[ ESCALA ATÉ 200 - ULTRA HARDCORE ]</p>
+        </div>
+
+        <div class="status-bar">
+            <span>SISTEMA: <strong class="status-online">EXCLUSIVO</strong></span>
+            <span>LIMITE: <span style="color: #ff3333;">200.0</span></span>
+        </div>
+
+        <div class="panel-body">
+            <div class="section-title">Configuração Secreta (Escala 200)</div>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <span>GERAL</span>
+                    <strong id="res-geral">188</strong>
+                </div>
+                <div class="result-card">
+                    <span>PONTO VERMELHO</span>
+                    <strong id="res-red">175</strong>
+                </div>
+                <div class="result-card">
+                    <span>MIRA 2X</span>
+                    <strong id="res-2x">164</strong>
+                </div>
+                <div class="result-card">
+                    <span>MIRA 4X</span>
+                    <strong id="res-16y">182</strong>
+                </div>
+            </div>
+
+            <div class="result-grid">
+                <div class="result-card" style="grid-column: span 2;">
+                    <span>MIRA AWN / OLHADINHA</span>
+                    <strong id="res-awn">150</strong>
+                </div>
+            </div>
+
+            <button class="btn-action" onclick="gerarSens200()">Gerar Sensibilidade Exclusiva</button>
+
+            <div class="tip-box">
+                > **Atenção:** Escalas estendidas até 200 exigem controle milimétrico do dedo. Ninguém usa esses padrões na gameplay comum, ideal para subida de capa extremamente rápida!
+            </div>
+        </div>
+
+        <div class="panel-footer">
+            CUSTOM 200 SENS // EXCLUSIVE EDITION
+        </div>
+    </div>
+
+    <script>
+        function gerarSens200() {
+            // Gera valores exclusivos entre 130 e 200 que ninguém costuma usar por padrão
+            const randGeral = Math.floor(Math.random() * 25) + 175;
+            const randRed = Math.floor(Math.random() * 30) + 160;
+            const rand2x = Math.floor(Math.random() * 35) + 150;
+            const rand4x = Math.floor(Math.random() * 25) + 170;
+            const randAwn = Math.floor(Math.random() * 40) + 130;
+
+            document.getElementById('res-geral').innerText = randGeral;
+            document.getElementById('res-red').innerText = randRed;
+            document.getElementById('res-2x').innerText = rand2x;
+            document.getElementById('res-16y').innerText = rand4x;
+            document.getElementById('res-awn').innerText = randAwn;
+        }
+    </script>
+</body>
+</html>
